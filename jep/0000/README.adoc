@@ -336,7 +336,7 @@ Existing Jenkins Docker image build and validation processes continue to apply.
 
 == Prototype Implementation
 
-Pending.
+The pull request https://github.com/jenkinsci/docker/pull/2575 implements the changes required to publish images with revisions, while preserving compatibility with the existing publication process for images without revision identifiers in their tags.
 
 == Work Estimates
 
