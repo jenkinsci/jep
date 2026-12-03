@@ -347,9 +347,10 @@ The estimated work includes:
 * Updating the release process and tagging logic in `jenkinsci/docker` to support image revisions and floating tags
 * Updating the Jenkins Core release checklist in `jenkins-infra/release`
 * Updating the official Jenkins Helm chart in `jenkinsci/helm-charts` to track image revisions instead of the `lts` release-line alias
-* Reviewing and updating the relevant Docker and Kubernetes documentation in `jenkins-infra/jenkins.io`
+* Reviewing and updating the relevant Docker and Kubernetes documentation in `jenkins-infra/jenkins.io`, including the official Jenkins Docker documentation
 * Updating Dockerfile base-image references, image version selection, deployment references, and related automation in the affected Jenkins infrastructure repositories
 * Validating the new tagging convention during the first Jenkins Core release published under the new convention
+* Publishing a blog post explaining the new floating versus immutable tag behavior and announcing the transition, including that existing tags won't be retroactively updated
 
 The work can be carried out incrementally across the affected repositories before the first release using the new convention.
 
