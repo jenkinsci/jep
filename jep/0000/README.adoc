@@ -360,4 +360,5 @@ Except for the first two tasks, all other tasks shouldn't require any advanced e
 
 == References
 
-link:https://matrix.to/#/!JlkqzpdEnsUUuVtjgE:matrix.org/$5qHjrf9cO3oDdNyIKs_nFUL6zFX6e1rHgJ1LdHI1JtM[Mention in `#jenkinsci/release` channel]
+* link:https://matrix.to/#/!JlkqzpdEnsUUuVtjgE:matrix.org/$5qHjrf9cO3oDdNyIKs_nFUL6zFX6e1rHgJ1LdHI1JtM[Mention in `#jenkinsci/release` channel]
+* link:https://groups.google.com/g/jenkinsci-dev/c/AkLkkB471Ic[jenkinsci-dev mailing list thread]
