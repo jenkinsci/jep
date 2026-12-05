@@ -277,6 +277,11 @@
 | link:https://github.com/timja[Tim{nbsp}Jacomb]
 | _not{nbsp}delegated_
 
+| :speech_balloon:{nbsp}Draft
+| link:239/README.adoc[JEP-239: :bulb: Title :bulb:]
+| link:https://github.com/lemeurherve[Hervé Le{nbsp}Meur], link:https://github.com/dduportal[Damien{nbsp}Duportal]
+| TBD
+
 | :hand:{nbsp}Withdrawn
 | link:300/README.adoc[JEP-300: Jenkins Evergreen]
 | link:https://github.com/rtyler[R.{nbsp}Tyler{nbsp}Croy]
