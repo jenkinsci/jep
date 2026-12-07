@@ -278,7 +278,7 @@
 | _not{nbsp}delegated_
 
 | :speech_balloon:{nbsp}Draft
-| link:239/README.adoc[JEP-239: :bulb: Title :bulb:]
+| link:239/README.adoc[JEP-239: Decoupling Jenkins Docker image releases from Jenkins Core releases]
 | link:https://github.com/lemeurherve[Hervé Le{nbsp}Meur], link:https://github.com/dduportal[Damien{nbsp}Duportal]
 | TBD
 

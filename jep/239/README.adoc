@@ -1,4 +1,4 @@
-= JEP-239: :bulb: Title :bulb:
+= JEP-239: Decoupling Jenkins Docker image releases from Jenkins Core releases
 :toc: preamble
 :toclevels: 3
 ifdef::env-github[]
