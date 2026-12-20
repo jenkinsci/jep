@@ -285,7 +285,7 @@ Breaking changes to documented image behavior remain governed by existing releas
 
 The new tagging convention applies to new releases only. Previously published Docker image tags remain unchanged and retain their existing behavior. No retroactive revision tags will be created, and existing version-specific tags will not be repointed.
 
-The transition will take place at the first Jenkins Core release published under the new convention after this JEP is accepted. Releases already in preparation at the time of acceptance MAY continue using the existing convention; the first subsequent release uses the new convention.
+The transition was initiated with Jenkins core weekly 2.595 release, published on December 15, 2026. Subsequent releases will use the new tagging convention.
 
 The `latest` and `lts` release line aliases adopt the new semantics as the corresponding new releases are published.
 
@@ -334,11 +334,33 @@ The specific tests and validation criteria remain at the discretion of the maint
 
 Existing Jenkins Docker image build and validation processes continue to apply.
 
-== Prototype Implementation
+== Reference Implementation
 
 The pull request https://github.com/jenkinsci/docker/pull/2575 implements the changes required to publish images with revisions, while preserving compatibility with the existing publication process for images without revision identifiers in their tags.
 
+== Implementation Progress
+
+The implementation has progressed beyond the initial prototype. The new tagging convention has already been used for a Jenkins weekly release, and the changes to the official Docker images and Jenkins infrastructure have been completed. Work is ongoing to update the surrounding tooling, documentation, and integrations.
+
+The following work has been completed:
+
+* **Official Jenkins Docker images:** Revision-based tagging and publication have been implemented and merged in link:https://github.com/jenkinsci/docker/pull/2575[jenkinsci/docker#2575]. The implementation preserves compatibility with existing tags.
+* **Initial release:** Jenkins weekly 2.595 was published on December 15, 2026, using the new image revision convention (`2.595-1`). The complete image build and publication process was successfully exercised during this release.
+* **Jenkins infrastructure images:** The `docker-jenkins-infraci` and `docker-jenkins-weeklyci` repositories have been adapted to use revision-based image tags. Their release automation and base-image references have been updated (link:https://github.com/jenkins-infra/docker-jenkins-infraci/pull/349[jenkins-infra/docker-jenkins-infraci#349], link:https://github.com/jenkins-infra/docker-jenkins-infraci/pull/351[jenkins-infra/docker-jenkins-infraci#351], link:https://github.com/jenkins-infra/docker-jenkins-weeklyci/pull/1963[jenkins-infra/docker-jenkins-weeklyci#1963]).
+* **Infrastructure deployments:** The `infra.ci.jenkins.io` and `weekly.ci.jenkins.io` deployments have been updated to consume the new image revisions (jenkins-infra/kubernetes-management#link:https://github.com/jenkins-infra/kubernetes-management/pull/8483[8483],link:https://github.com/jenkins-infra/kubernetes-management/pull/8498[8498],link:https://github.com/jenkins-infra/kubernetes-management/pull/8499[8499]).
+* **Docker documentation:** Update the official Docker image documentation to explain revision-specific tags, floating version tags, and how users can choose between them (link:https://github.com/jenkinsci/docker/pull/2662[jenkinsci/docker#2662]).
+* **Announcement:** The blog post introducing image revisions is ready to merge and is scheduled for publication on January 4, 2027 (link:https://github.com/jenkins-infra/jenkins.io/pull/9780[jenkins-infra/jenkins.io#9780]).
+
+The following work remains in progress:
+
+* **Release documentation:** Update the Jenkins Core release guide and LTS release checklist to cover publishing and verifying revision-based Docker images (link:https://github.com/jenkins-infra/release/pull/1017[jenkins-infra/release#1017]).
+* **Additional documentation:** Follow-up documentation updates are tracked in link:https://github.com/jenkins-infra/jenkins.io/issues/9826[jenkins-infra/jenkins.io#9826].
+* **Helm chart:** Update the Renovate configuration to match the new revision-based LTS Docker image tags (link:https://github.com/jenkinsci/helm-charts/pull/1942[jenkinsci/helm-charts#1942], awaiting review and merge).
+* **LTS-derived Docker image:** Adapt the LTS-derived Docker image to the new convention. This follow-up is planned around the upcoming Jenkins LTS 2.592.1 publication.
+
 == Work Estimates
+
+The following estimates describe the work identified when this JEP was proposed. The current implementation status is documented in the Implementation Progress section above.
 
 The implementation is expected to require a moderate amount of work, primarily involving coordinated changes across the official Jenkins controller image repository, Jenkins infrastructure repositories, and documentation.
 
